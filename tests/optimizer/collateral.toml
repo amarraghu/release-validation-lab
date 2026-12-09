@@ -1,0 +1,15 @@
+# Test collateral manifest: the contract between the optimizer team and the frameworks team.
+# The frameworks team runs, selects and scores these tests; this team keeps them healthy.
+
+team = "optimizer"
+owner = "Priya Nair"            # the human accountable for this suite
+channel = "#optimizer"
+component_paths = ["minisnow/optimizer/"]   # code this team owns
+criticality = "high"          # blast radius if this code is wrong: low | medium | high
+
+[budgets]
+presubmit_seconds = 20       # max wall-clock this suite may add to a pull request
+flake_rate_slo = 0.01          # above this, tests are auto-quarantined
+
+[selection]
+always_run = ["tests/optimizer/test_plans.py::test_limit_after_sort_returns_true_top_n"]   # tests that run on every change, whatever the model says

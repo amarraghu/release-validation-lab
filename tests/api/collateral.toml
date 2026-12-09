@@ -1,0 +1,15 @@
+# Test collateral manifest: the contract between the api team and the frameworks team.
+# The frameworks team runs, selects and scores these tests; this team keeps them healthy.
+
+team = "api"
+owner = "Sam Okafor"            # the human accountable for this suite
+channel = "#api-platform"
+component_paths = ["minisnow/api/", "minisnow/__init__.py", "minisnow/errors.py"]   # code this team owns
+criticality = "medium"          # blast radius if this code is wrong: low | medium | high
+
+[budgets]
+presubmit_seconds = 60       # max wall-clock this suite may add to a pull request
+flake_rate_slo = 0.03          # above this, tests are auto-quarantined
+
+[selection]
+always_run = []   # tests that run on every change, whatever the model says

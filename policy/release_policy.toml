@@ -1,0 +1,61 @@
+# Release policy, as code. This file is the frameworks team's main policy lever:
+# changing a number here changes how every team's changes are verified.
+# Every change to this file should be reviewed like a production change.
+
+version = "2026.12-1"
+
+# ---------------------------------------------------------------------------
+# Change risk -> how much verification a change gets
+# score = sum of the weighted signals below (see rvl/risk.py)
+[risk.weights]
+criticality_high = 3.0        # touches code owned by a high-criticality team
+criticality_medium = 1.5
+criticality_low = 0.5
+per_log2_lines = 0.6          # bigger changes are riskier (log scale)
+per_extra_team = 1.0          # each additional owning team touched
+agent_authored = 1.0          # written by an agent: extra scrutiny until its track record says otherwise
+tests_and_code_together = 1.5 # the same change edits code AND the tests that judge it
+integrity_flag = 2.0          # each test-integrity warning
+framework_change = 10.0       # changes to the test harness, CI or policy itself
+
+[risk.floors]
+# A small change to correctness-critical code is among the riskiest changes there
+# are (the one-character pruning bug in Chapter 1 is 1 line). Line count is a poor
+# proxy for risk, so high-criticality code never gets less than the medium tier.
+high_criticality_min_tier = "medium"
+
+[risk.tiers.low]
+max_score = 4.0
+ci_budget = 0.10              # share of full-suite runtime the selector may spend
+review = "one automated reviewer"
+rollout = "fast canary"
+
+[risk.tiers.medium]
+max_score = 7.5
+ci_budget = 0.30
+review = "one human reviewer"
+rollout = "standard canary"
+
+[risk.tiers.high]
+max_score = 1e9
+ci_budget = 1.0               # run everything
+review = "code owner plus one more human"
+rollout = "slow canary, one deployment at a time"
+
+# ---------------------------------------------------------------------------
+# Test selection
+[selection]
+strategy = "model_per_second" # model | model_per_second (chosen from `python -m rvl robustness`)
+explore_rate = 0.03           # share of unselected tests run anyway, to keep labels unbiased
+
+# ---------------------------------------------------------------------------
+# Release blessing: the evidence a release candidate must carry to ship
+[blessing]
+require_full_ci_pass = true          # every non-quarantined test passed on the candidate
+require_e2e_on_deployed_build = true
+max_replay_correctness_diffs = 0     # production queries must return identical results
+max_replay_errors = 0                # ... and must not start failing
+max_perf_regressions = 0
+perf_regression_threshold = 0.25     # a query scanning >25% more rows than baseline is a regression
+canary_max_error_rate_delta = 0.01
+canary_max_p95_latency_ratio = 3.0

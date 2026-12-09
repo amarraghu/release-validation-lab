@@ -1,0 +1,12 @@
+# Who must approve changes to the verification system itself.
+# Replace YOUR-GITHUB-USERNAME with your GitHub username (or a team such as
+# your-org/release-validation). Combined with branch protection ("Require review
+# from Code Owners"), this means no change, human or agent, can weaken the
+# judge, the policy or a team's test contract without an owner's approval.
+
+/rvl/                       @YOUR-GITHUB-USERNAME
+/policy/                    @YOUR-GITHUB-USERNAME
+/.github/                   @YOUR-GITHUB-USERNAME
+/conftest.py                @YOUR-GITHUB-USERNAME
+/tests/conftest.py          @YOUR-GITHUB-USERNAME
+/tests/*/collateral.toml    @YOUR-GITHUB-USERNAME

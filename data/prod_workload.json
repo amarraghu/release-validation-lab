@@ -1,0 +1,182 @@
+{
+ "captured": "2026-11-30",
+ "note": "Synthetic stand-in for a sampled production workload. Replay compares result fingerprints, never raw rows.",
+ "customers": [
+  {
+   "name": "acme",
+   "setup": [
+    "CREATE TABLE acme_sales (id INT, region TEXT, amount FLOAT, qty INT, discount FLOAT)",
+    "INSERT INTO acme_sales VALUES (1, 'latam', 6.07, 8, 0.15), (2, NULL, 8.04, 3, NULL), (3, 'latam', 3.41, 1, 0.15), (4, 'latam', 11.54, 3, 0.15), (5, 'us', 8.13, NULL, 0.0), (6, NULL, NULL, 8, 0.15), (7, 'eu', 18.9, 2, 0.1), (8, 'apac', 20.51, 2, 0.05), (9, 'apac', 22.63, NULL, 0.15), (10, 'us', 28.47, 1, NULL), (11, 'eu', 31.6, 7, 0.1), (12, 'us', 26.98, 6, NULL), (13, 'apac', 37.14, 2, 0.0), (14, 'eu', 30.11, 8, 0.0), (15, NULL, 37.59, 3, 0.1), (16, 'latam', 39.21, 5, 0.15), (17, 'apac', 37.7, 2, NULL), (18, 'eu', 42.58, 6, 0.05), (19, 'latam', 43.4, 4, NULL), (20, NULL, 51.22, 8, 0.15), (21, 'eu', 49.33, 4, 0.15), (22, 'eu', 51.58, 9, 0.0), (23, 'latam', 58.54, 2, NULL), (24, 'us', 57.55, 7, 0.05), (25, 'latam', 63.46, 3, NULL), (26, 'eu', 65.59, 2, 0.05), (27, 'eu', 64.54, NULL, 0.05), (28, 'latam', 65.6, 6, 0.15), (29, NULL, 68.42, 8, 0.05), (30, NULL, 71.4, NULL, NULL), (31, 'latam', 79.51, 1, 0.15), (32, 'us', 82.3, 2, NULL), (33, 'latam', 84.87, 3, 0.05), (34, 'apac', 84.73, 7, NULL), (35, 'latam', 88.75, 1, 0.15), (36, 'us', 91.39, 7, 0.05), (37, 'latam', 94.44, 8, 0.15), (38, 'us', 95.15, 2, 0.1), (39, 'us', 99.48, 8, 0.05), (40, 'us', 96.43, 9, 0.0)",
+    "INSERT INTO acme_sales VALUES (41, 'apac', 101.92, 6, 0.1), (42, 'apac', 104.31, 4, 0.0), (43, 'latam', 111.71, 3, 0.1), (44, 'apac', 113.49, 5, 0.0), (45, 'us', 110.25, 7, 0.1), (46, NULL, 113.15, 8, 0.05), (47, 'us', 115.28, 5, 0.15), (48, 'apac', 122.92, NULL, 0.0), (49, 'latam', 117.75, 4, 0.0), (50, 'us', 121.15, 9, 0.05), (51, 'us', 124.49, 3, NULL), (52, 'latam', 125.36, 6, 0.15), (53, NULL, 137.47, 4, NULL), (54, 'latam', 137.22, 8, 0.0), (55, 'us', 138.19, 6, 0.1), (56, 'apac', 137.05, 2, 0.0), (57, 'eu', 147.3, 9, 0.05), (58, 'apac', 148.56, 2, NULL), (59, 'latam', 146.71, 1, 0.0), (60, 'us', 145.35, 3, 0.1), (61, 'eu', 156.51, 8, 0.1), (62, NULL, 150.86, 9, 0.15), (63, 'apac', 158.12, 9, 0.15), (64, 'apac', 158.81, 4, 0.05), (65, 'eu', 162.74, 4, 0.1), (66, NULL, 160.05, 9, NULL), (67, NULL, 167.94, 2, 0.1), (68, 'us', 165.66, 7, 0.1), (69, 'apac', 172.43, 8, 0.15), (70, 'apac', 174.2, NULL, 0.05), (71, 'eu', 182.27, NULL, 0.0), (72, 'eu', NULL, 6, 0.0), (73, NULL, 182.5, 9, 0.15), (74, 'apac', 187.01, 1, 0.1), (75, 'latam', 188.66, 9, 0.0), (76, NULL, 190.43, 3, 0.0), (77, 'apac', 190.66, 4, 0.0), (78, 'eu', 191.34, 2, 0.05), (79, 'latam', 200.82, 3, 0.0), (80, 'latam', 202.99, 6, 0.05)",
+    "INSERT INTO acme_sales VALUES (81, 'us', 203.85, 4, NULL), (82, 'latam', 200.37, 9, 0.15), (83, 'latam', 204.35, 3, 0.05), (84, 'us', 206.34, 2, NULL), (85, 'apac', 211.76, 4, 0.15), (86, 'apac', NULL, 4, 0.0), (87, 'latam', 219.89, 4, 0.15), (88, 'eu', 222.92, 2, 0.1), (89, NULL, 222.54, 5, 0.05), (90, 'us', 227.78, 7, 0.0), (91, 'apac', 229.45, 3, 0.1), (92, 'eu', 225.71, 8, NULL), (93, 'us', 237.41, 1, 0.0), (94, 'apac', 236.66, 7, 0.15), (95, 'eu', 236.4, 4, NULL), (96, 'latam', 235.23, 4, 0.05), (97, 'latam', 238.0, 7, NULL), (98, 'us', 242.76, 9, 0.15), (99, 'latam', 248.18, 8, NULL), (100, NULL, 252.59, NULL, 0.0), (101, 'latam', 249.19, 1, 0.1), (102, 'latam', 255.27, 6, 0.15), (103, 'apac', 255.2, 5, NULL), (104, 'us', 260.86, 7, 0.1), (105, 'us', 264.98, 6, NULL), (106, 'eu', 264.78, 4, NULL), (107, NULL, 270.6, 3, 0.0), (108, NULL, 265.5, 2, 0.0), (109, 'us', 269.05, 3, 0.1), (110, 'latam', 276.4, 6, 0.15), (111, 'eu', 279.84, 2, 0.15), (112, 'apac', 281.25, 5, 0.15), (113, NULL, 279.4, 4, 0.0), (114, 'eu', 286.53, 1, NULL), (115, 'us', 286.75, 2, 0.0), (116, NULL, 292.56, 3, 0.15), (117, 'eu', 291.23, 4, 0.05), (118, 'apac', 291.33, 2, 0.1), (119, NULL, 300.19, 5, 0.1), (120, 'eu', 301.54, 6, 0.05)",
+    "INSERT INTO acme_sales VALUES (121, NULL, 305.76, 6, 0.15), (122, 'us', 303.24, 7, 0.15), (123, NULL, 309.35, 1, NULL), (124, 'apac', 311.62, 5, 0.1), (125, 'apac', 308.93, 6, 0.05), (126, 'us', 314.41, 5, 0.1), (127, NULL, 315.55, 7, 0.15), (128, 'eu', 323.29, NULL, 0.1), (129, NULL, 319.45, 7, 0.15), (130, 'eu', 325.63, 8, 0.05), (131, 'us', 323.08, 5, NULL), (132, 'latam', 330.47, 2, 0.05), (133, 'us', 328.55, 1, 0.0), (134, 'us', 336.49, 4, 0.1), (135, NULL, 337.09, 6, 0.0), (136, 'latam', 343.05, 1, 0.1), (137, 'apac', 345.56, 8, 0.15), (138, 'us', 347.1, 7, 0.1), (139, 'eu', 344.12, 3, 0.05), (140, 'eu', 350.29, 1, 0.1), (141, 'apac', 350.53, 3, NULL), (142, 'latam', NULL, 1, 0.05), (143, 'us', 356.09, 8, 0.15), (144, NULL, 356.85, 3, 0.05), (145, NULL, 363.0, 8, 0.1), (146, 'apac', 367.72, 4, 0.1), (147, 'us', 363.84, 9, 0.15), (148, 'apac', 365.58, 1, 0.1), (149, 'apac', 369.97, 3, 0.1), (150, 'eu', 371.45, 9, 0.0), (151, NULL, 377.85, 3, NULL), (152, 'eu', 383.46, 2, 0.05), (153, 'apac', 382.78, 8, NULL), (154, NULL, 385.06, NULL, 0.0), (155, 'latam', 389.32, 8, 0.0), (156, 'us', 390.26, 5, 0.05), (157, 'apac', 393.06, 2, 0.05), (158, 'us', 391.06, 8, NULL), (159, 'latam', NULL, 8, 0.0), (160, 'apac', 399.58, NULL, 0.0)"
+   ],
+   "queries": [
+    {
+     "id": "acme-q01",
+     "sql": "SELECT COUNT(*), SUM(amount) FROM acme_sales WHERE amount >= 300.0"
+    },
+    {
+     "id": "acme-q02",
+     "sql": "SELECT id, amount FROM acme_sales WHERE amount > 150.5 AND amount <= 200.0 ORDER BY id"
+    },
+    {
+     "id": "acme-q03",
+     "sql": "SELECT region, COUNT(*), AVG(qty) FROM acme_sales GROUP BY region ORDER BY region"
+    },
+    {
+     "id": "acme-q04",
+     "sql": "SELECT region, SUM(amount) AS revenue FROM acme_sales WHERE amount IS NOT NULL GROUP BY region ORDER BY revenue DESC"
+    },
+    {
+     "id": "acme-q05",
+     "sql": "SELECT AVG(qty), MIN(qty), MAX(qty) FROM acme_sales WHERE region = 'eu'"
+    },
+    {
+     "id": "acme-q06",
+     "sql": "SELECT COUNT(amount), COUNT(region), COUNT(*) FROM acme_sales"
+    },
+    {
+     "id": "acme-q07",
+     "sql": "SELECT id FROM acme_sales WHERE NOT (discount > 0.05) ORDER BY id LIMIT 20"
+    },
+    {
+     "id": "acme-q08",
+     "sql": "SELECT id, amount FROM acme_sales ORDER BY amount DESC LIMIT 5"
+    },
+    {
+     "id": "acme-q09",
+     "sql": "SELECT id FROM acme_sales WHERE id <= 41 AND region IS NULL ORDER BY id"
+    },
+    {
+     "id": "acme-q10",
+     "sql": "SELECT COUNT(*), MAX(id) FROM acme_sales WHERE id <= 41"
+    },
+    {
+     "id": "acme-q11",
+     "sql": "SELECT COUNT(*) FROM acme_sales WHERE region = 'us' OR amount < 20.0"
+    },
+    {
+     "id": "acme-q12",
+     "sql": "SELECT SUM(amount) FROM acme_sales WHERE id > 1000"
+    },
+    {
+     "id": "acme-q13",
+     "sql": "select region, count(*) from acme_sales where qty >= 5 group by region order by 2 desc, 1"
+    },
+    {
+     "id": "acme-q14",
+     "sql": "SELECT ROUND(AVG(amount), 1) FROM acme_sales WHERE region = 'apac'"
+    },
+    {
+     "id": "acme-q15",
+     "sql": "SELECT COALESCE(region, 'unknown') AS r, COUNT(*) FROM acme_sales GROUP BY COALESCE(region, 'unknown') ORDER BY r"
+    }
+   ]
+  },
+  {
+   "name": "globex",
+   "setup": [
+    "CREATE TABLE globex_events (ts INT, user_id INT, kind TEXT, latency_ms FLOAT, ok BOOL)",
+    "INSERT INTO globex_events VALUES (1, 3, 'error''s', 36.25, TRUE), (2, 9, 'query', 11.222, TRUE), (3, 20, 'query', 17.554, FALSE), (4, 19, 'query', 10.84, TRUE), (5, 14, 'login', 13.424, TRUE), (6, 21, 'query', 17.222, TRUE), (7, 14, 'query', 16.851, TRUE), (8, 8, 'export', 8.263, TRUE), (9, 10, 'error''s', 14.826, TRUE), (10, 10, 'login', 12.74, TRUE), (11, 10, 'error''s', 11.596, TRUE), (12, 7, 'query', 20.749, TRUE), (13, 22, 'error''s', 21.569, TRUE), (14, 11, 'login', 19.316, TRUE), (15, 24, 'query', 41.254, TRUE), (16, 9, 'error''s', 23.154, TRUE), (17, 6, 'query', 10.745, TRUE), (18, 22, 'error''s', 18.564, TRUE), (19, 6, 'export', 36.977, TRUE), (20, 17, 'export', NULL, TRUE), (21, 8, 'error''s', 16.542, TRUE), (22, 5, 'query', 57.4, TRUE), (23, 20, 'export', 19.056, TRUE), (24, 15, 'error''s', 33.244, TRUE), (25, 17, 'export', 39.437, TRUE), (26, 10, 'login', 30.101, TRUE), (27, 13, 'login', 32.068, TRUE), (28, 10, 'export', 20.811, TRUE), (29, 18, 'query', 36.809, TRUE), (30, 3, 'query', 36.089, FALSE), (31, 1, 'query', 44.222, TRUE), (32, 6, 'query', NULL, FALSE), (33, 19, 'export', 17.042, TRUE), (34, 11, 'query', NULL, TRUE), (35, 7, 'export', 71.835, TRUE), (36, 16, 'login', 34.417, FALSE), (37, 2, 'error''s', 23.773, TRUE), (38, 5, 'query', 75.655, TRUE), (39, 9, 'export', 5.673, TRUE), (40, 22, 'query', 15.034, TRUE)",
+    "INSERT INTO globex_events VALUES (41, 6, 'login', 13.477, TRUE), (42, 3, 'query', 27.701, TRUE), (43, 14, 'error''s', 24.35, TRUE), (44, 1, 'login', 5.802, TRUE), (45, 25, 'query', 8.234, TRUE), (46, 18, 'login', 20.083, TRUE), (47, 10, 'query', 19.736, TRUE), (48, 25, 'error''s', 21.765, TRUE), (49, 9, 'error''s', 29.472, TRUE), (50, 20, 'query', 27.342, TRUE), (51, 11, 'login', 12.869, TRUE), (52, 24, 'login', 37.902, TRUE), (53, 18, 'login', 53.117, TRUE), (54, 23, 'query', 9.035, TRUE), (55, 16, 'error''s', 68.791, FALSE), (56, 23, 'error''s', 14.875, TRUE), (57, 12, 'error''s', 9.333, TRUE), (58, 5, 'login', 38.802, TRUE), (59, 3, 'export', 16.518, TRUE), (60, 24, 'query', 38.637, TRUE), (61, 15, 'query', 21.551, FALSE), (62, 13, 'query', 22.621, TRUE), (63, 19, 'login', 44.185, TRUE), (64, 13, 'query', 9.953, TRUE), (65, 18, 'login', 16.57, TRUE), (66, 10, 'export', 11.563, TRUE), (67, 7, 'export', 76.988, TRUE), (68, 9, 'export', 27.361, TRUE), (69, 21, 'error''s', 13.424, TRUE), (70, 8, 'query', 27.946, TRUE), (71, 11, 'login', NULL, TRUE), (72, 25, 'export', 35.993, TRUE), (73, 7, 'login', 24.957, TRUE), (74, 16, 'error''s', 12.072, TRUE), (75, 15, 'query', 21.59, TRUE), (76, 15, 'query', 42.124, TRUE), (77, 12, 'export', 17.02, TRUE), (78, 25, 'query', 19.729, TRUE), (79, 4, 'query', 22.032, TRUE), (80, 14, 'query', 23.333, TRUE)",
+    "INSERT INTO globex_events VALUES (81, 16, 'export', 16.798, TRUE), (82, 6, 'query', 16.588, TRUE), (83, 9, 'query', 36.605, TRUE), (84, 13, 'error''s', 35.986, TRUE), (85, 10, 'error''s', 15.032, TRUE), (86, 12, 'query', 16.766, FALSE), (87, 14, 'query', 28.38, TRUE), (88, 2, 'login', 5.232, TRUE), (89, 1, 'error''s', 19.892, TRUE), (90, 17, 'query', 14.597, FALSE), (91, 11, 'error''s', 72.247, TRUE), (92, 23, 'login', 10.213, TRUE), (93, 20, 'query', 29.882, TRUE), (94, 22, 'error''s', 17.488, TRUE), (95, 17, 'query', 12.396, TRUE), (96, 17, 'login', 5.509, TRUE), (97, 16, 'export', 24.856, FALSE), (98, 9, 'query', 44.927, TRUE), (99, 25, 'query', 25.293, TRUE), (100, 23, 'error''s', 22.643, TRUE), (101, 22, 'query', 10.814, TRUE), (102, 5, 'query', 18.271, TRUE), (103, 22, 'query', 25.136, TRUE), (104, 18, 'login', 12.308, TRUE), (105, 3, 'login', 31.237, TRUE), (106, 5, 'query', 29.544, TRUE), (107, 5, 'export', 13.374, TRUE), (108, 1, 'login', 18.508, TRUE), (109, 8, 'error''s', 23.99, FALSE), (110, 3, 'query', 15.474, FALSE), (111, 2, 'query', 47.259, TRUE), (112, 22, 'error''s', 7.293, TRUE), (113, 24, 'query', 50.087, FALSE), (114, 9, 'login', 22.725, TRUE), (115, 7, 'error''s', 20.385, FALSE), (116, 17, 'query', NULL, TRUE), (117, 18, 'query', 30.065, TRUE), (118, 14, 'login', 17.9, TRUE), (119, 19, 'error''s', NULL, TRUE), (120, 12, 'query', 13.57, TRUE)",
+    "INSERT INTO globex_events VALUES (121, 11, 'export', 16.401, TRUE), (122, 22, 'query', 34.872, TRUE), (123, 14, 'query', 11.408, FALSE), (124, 18, 'export', 17.346, TRUE), (125, 6, 'query', NULL, TRUE), (126, 8, 'error''s', 48.449, TRUE), (127, 11, 'query', 9.72, TRUE), (128, 23, 'query', 15.099, TRUE), (129, 14, 'error''s', 52.467, TRUE), (130, 18, 'export', 20.136, TRUE), (131, 10, 'error''s', 21.178, TRUE), (132, 11, 'error''s', 13.604, TRUE), (133, 5, 'error''s', 9.39, TRUE), (134, 4, 'export', 28.445, TRUE), (135, 2, 'error''s', 14.862, TRUE), (136, 1, 'query', 16.504, TRUE), (137, 4, 'query', 37.493, TRUE), (138, 2, 'export', 8.374, TRUE), (139, 11, 'error''s', 29.681, FALSE), (140, 14, 'query', 13.388, TRUE), (141, 22, 'export', NULL, TRUE), (142, 24, 'export', 58.996, TRUE), (143, 11, 'error''s', 18.683, TRUE), (144, 25, 'query', 13.743, TRUE), (145, 12, 'error''s', 64.333, TRUE), (146, 12, 'login', 42.435, TRUE), (147, 12, 'export', 11.014, TRUE), (148, 4, 'export', 13.064, TRUE), (149, 10, 'export', 22.513, TRUE), (150, 13, 'login', 9.978, TRUE), (151, 14, 'export', 18.978, TRUE), (152, 23, 'error''s', 38.927, FALSE), (153, 9, 'error''s', 18.085, TRUE), (154, 4, 'query', 24.671, TRUE), (155, 24, 'query', 16.047, TRUE), (156, 3, 'query', 24.65, TRUE), (157, 2, 'export', 18.912, TRUE), (158, 21, 'login', 10.698, TRUE), (159, 13, 'login', 8.761, TRUE), (160, 5, 'query', 23.87, TRUE)",
+    "INSERT INTO globex_events VALUES (161, 24, 'login', 30.165, TRUE), (162, 1, 'export', 9.614, TRUE), (163, 18, 'query', 14.437, TRUE), (164, 19, 'login', 20.259, TRUE), (165, 8, 'login', 14.811, TRUE), (166, 5, 'export', 13.748, TRUE), (167, 19, 'login', 20.177, TRUE), (168, 4, 'export', 5.075, TRUE), (169, 4, 'export', 20.758, TRUE), (170, 9, 'error''s', 18.29, TRUE), (171, 18, 'export', 19.438, TRUE), (172, 20, 'error''s', 23.964, TRUE), (173, 21, 'query', 32.718, TRUE), (174, 6, 'export', 13.269, TRUE), (175, 23, 'error''s', 55.11, TRUE), (176, 17, 'query', 52.816, TRUE), (177, 23, 'login', 22.36, TRUE), (178, 10, 'query', 23.569, TRUE), (179, 25, 'error''s', 13.886, TRUE), (180, 14, 'login', 9.788, TRUE), (181, 3, 'query', 10.086, TRUE), (182, 5, 'query', 15.501, TRUE), (183, 11, 'query', 26.751, TRUE), (184, 18, 'login', 25.501, FALSE), (185, 25, 'export', 33.707, TRUE), (186, 24, 'export', 35.112, TRUE), (187, 23, 'login', 8.324, TRUE), (188, 4, 'login', 35.375, TRUE), (189, 4, 'query', 16.273, TRUE), (190, 13, 'query', 8.592, TRUE), (191, 25, 'export', 27.628, TRUE), (192, 7, 'error''s', 8.769, FALSE), (193, 22, 'query', 10.565, TRUE), (194, 5, 'error''s', 16.955, TRUE), (195, 9, 'export', 26.184, TRUE), (196, 9, 'export', 15.376, TRUE), (197, 14, 'query', 26.44, TRUE), (198, 20, 'export', 12.382, TRUE), (199, 16, 'query', 16.754, TRUE), (200, 10, 'query', 42.669, FALSE)"
+   ],
+   "queries": [
+    {
+     "id": "globex-q01",
+     "sql": "SELECT kind, COUNT(*), AVG(latency_ms) FROM globex_events GROUP BY kind ORDER BY kind"
+    },
+    {
+     "id": "globex-q02",
+     "sql": "SELECT COUNT(*) FROM globex_events WHERE latency_ms > 40.0"
+    },
+    {
+     "id": "globex-q03",
+     "sql": "SELECT user_id, COUNT(*) AS n FROM globex_events WHERE ok = FALSE GROUP BY user_id ORDER BY n DESC, user_id LIMIT 5"
+    },
+    {
+     "id": "globex-q04",
+     "sql": "SELECT ts FROM globex_events WHERE kind = 'error''s' AND ts >= 150 ORDER BY ts"
+    },
+    {
+     "id": "globex-q05",
+     "sql": "SELECT AVG(user_id) FROM globex_events WHERE kind = 'login'"
+    },
+    {
+     "id": "globex-q06",
+     "sql": "SELECT COUNT(latency_ms) FROM globex_events WHERE ts < 100"
+    },
+    {
+     "id": "globex-q07",
+     "sql": "SELECT ts, latency_ms FROM globex_events WHERE ts >= 190 ORDER BY latency_ms DESC"
+    },
+    {
+     "id": "globex-q08",
+     "sql": "SELECT kind, MAX(latency_ms) FROM globex_events WHERE ok = TRUE OR latency_ms < 5.0 AND ts > 100 GROUP BY kind ORDER BY kind"
+    },
+    {
+     "id": "globex-q09",
+     "sql": "select count(*) from globex_events where latency_ms is null"
+    },
+    {
+     "id": "globex-q10",
+     "sql": "SELECT ROUND(latency_ms, 0), LENGTH(kind) FROM globex_events WHERE ts <= 6 ORDER BY 1"
+    },
+    {
+     "id": "globex-q11",
+     "sql": "SELECT ts FROM globex_events WHERE ts > 190 OR ts < 3 ORDER BY ts DESC"
+    }
+   ]
+  },
+  {
+   "name": "initech",
+   "setup": [
+    "CREATE TABLE initech_inventory (sku TEXT, warehouse TEXT, units INT, price FLOAT)",
+    "INSERT INTO initech_inventory VALUES ('sku-0001', 'south', 55, 110.03), ('sku-0002', 'north', 10, 305.31), ('sku-0003', 'east', 44, 291.64), ('sku-0004', 'east', 38, 55.36), ('sku-0005', 'east', 7, 363.71), ('sku-0006', 'east', 42, 11.15), ('sku-0007', 'south', 16, 127.18), ('sku-0008', 'east', 50, 137.04), ('sku-0009', NULL, 10, 255.09), ('sku-0010', 'south', 39, 272.67), ('sku-0011', 'south', 34, 400.31), ('sku-0012', 'east', 19, 351.66), ('sku-0013', 'east', 41, NULL), ('sku-0014', NULL, 43, 117.48), ('sku-0015', 'east', 36, 364.89), ('sku-0016', 'north', 60, 442.88), ('sku-0017', 'north', 19, 287.85), ('sku-0018', 'north', 12, 51.9), ('sku-0019', 'south', 3, 155.35), ('sku-0020', 'south', 1, 332.72), ('sku-0021', 'north', 27, 72.35), ('sku-0022', 'east', 39, 93.1), ('sku-0023', 'north', 26, 99.56), ('sku-0024', NULL, 1, 97.26), ('sku-0025', 'north', 8, 486.3), ('sku-0026', 'south', 44, 128.78), ('sku-0027', 'south', 54, 76.42), ('sku-0028', NULL, 50, 397.24), ('sku-0029', 'east', 59, 343.17), ('sku-0030', 'south', 58, 384.85), ('sku-0031', 'north', 19, NULL), ('sku-0032', 'north', 26, 478.62), ('sku-0033', 'south', 44, NULL), ('sku-0034', 'north', 0, 423.46), ('sku-0035', 'south', 25, 479.13), ('sku-0036', 'east', 14, 204.41), ('sku-0037', 'south', 16, 8.46), ('sku-0038', 'east', 33, NULL), ('sku-0039', 'east', 29, 261.05), ('sku-0040', NULL, 11, 465.58)",
+    "INSERT INTO initech_inventory VALUES ('sku-0041', NULL, 30, 106.51), ('sku-0042', 'south', 15, 459.46), ('sku-0043', 'east', 36, 305.51), ('sku-0044', 'south', 4, 93.08), ('sku-0045', 'south', 43, 165.46), ('sku-0046', 'south', 34, NULL), ('sku-0047', 'south', 28, 342.68), ('sku-0048', 'south', 23, 207.77), ('sku-0049', 'north', 53, 35.88), ('sku-0050', 'south', 21, 68.64), ('sku-0051', 'east', 35, 104.26), ('sku-0052', NULL, 52, 371.01), ('sku-0053', 'north', 24, 26.96), ('sku-0054', 'south', 9, 213.0), ('sku-0055', 'south', 56, NULL), ('sku-0056', 'east', 21, 113.83), ('sku-0057', 'east', 60, 69.0), ('sku-0058', 'south', 8, NULL), ('sku-0059', NULL, 23, 119.25), ('sku-0060', 'east', 9, 60.95), ('sku-0061', 'south', 46, 36.76), ('sku-0062', 'east', 20, 25.58), ('sku-0063', NULL, 48, 62.27), ('sku-0064', 'north', 5, 131.65), ('sku-0065', 'east', 48, 9.24), ('sku-0066', 'south', 10, 338.87), ('sku-0067', 'north', 18, 319.46), ('sku-0068', NULL, 22, 446.69), ('sku-0069', NULL, 2, 423.16), ('sku-0070', 'north', 28, 472.09), ('sku-0071', 'north', 18, 200.87), ('sku-0072', 'south', 1, 87.34), ('sku-0073', NULL, 51, NULL), ('sku-0074', 'north', 29, 306.49), ('sku-0075', 'east', 0, NULL), ('sku-0076', 'east', 16, 485.98), ('sku-0077', NULL, 16, 281.4), ('sku-0078', 'east', 9, 159.23), ('sku-0079', NULL, 27, 290.9), ('sku-0080', 'east', 60, 230.71)",
+    "INSERT INTO initech_inventory VALUES ('sku-0081', 'south', 29, 117.44), ('sku-0082', 'east', 48, 492.29), ('sku-0083', 'south', 35, 361.97), ('sku-0084', 'east', 18, 79.65), ('sku-0085', 'north', 22, 317.29), ('sku-0086', NULL, 43, 56.93), ('sku-0087', NULL, 25, NULL), ('sku-0088', NULL, 3, 287.53), ('sku-0089', NULL, 3, 249.25), ('sku-0090', 'east', 34, 485.09), ('sku-0091', 'north', 15, 43.23), ('sku-0092', 'north', 16, 199.9), ('sku-0093', 'north', 27, 316.96), ('sku-0094', 'north', 31, 30.03), ('sku-0095', 'east', 53, 76.59), ('sku-0096', 'south', 41, 251.97), ('sku-0097', 'east', 42, 417.24), ('sku-0098', 'east', 51, 342.87), ('sku-0099', 'north', 52, 440.61), ('sku-0100', 'north', 58, 357.46), ('sku-0101', 'east', 30, 478.13), ('sku-0102', NULL, 59, 305.65), ('sku-0103', 'south', 7, 432.87), ('sku-0104', NULL, 19, 144.74), ('sku-0105', 'east', 45, 305.57), ('sku-0106', 'north', 27, 63.51), ('sku-0107', 'north', 36, 384.55), ('sku-0108', NULL, 14, 247.38), ('sku-0109', 'north', 56, 177.34), ('sku-0110', 'south', 14, 398.03), ('sku-0111', 'south', 33, 387.86), ('sku-0112', 'south', 1, 233.92), ('sku-0113', 'north', 21, 343.45), ('sku-0114', 'north', 18, 28.09), ('sku-0115', 'east', 29, 290.76), ('sku-0116', 'east', 13, 167.31), ('sku-0117', 'north', 6, 244.44), ('sku-0118', NULL, 48, 268.19), ('sku-0119', 'south', 59, 125.64), ('sku-0120', 'east', 25, 121.42)"
+   ],
+   "queries": [
+    {
+     "id": "initech-q01",
+     "sql": "SELECT warehouse, SUM(units), AVG(units) FROM initech_inventory GROUP BY warehouse ORDER BY warehouse"
+    },
+    {
+     "id": "initech-q02",
+     "sql": "SELECT sku FROM initech_inventory WHERE price >= 499.5 ORDER BY sku"
+    },
+    {
+     "id": "initech-q03",
+     "sql": "SELECT COUNT(*) FROM initech_inventory WHERE units = 0"
+    },
+    {
+     "id": "initech-q04",
+     "sql": "SELECT sku, units FROM initech_inventory WHERE sku >= 'sku-0110' ORDER BY sku"
+    },
+    {
+     "id": "initech-q05",
+     "sql": "SELECT AVG(units) FROM initech_inventory WHERE warehouse IS NULL"
+    },
+    {
+     "id": "initech-q06",
+     "sql": "SELECT warehouse, COUNT(price) FROM initech_inventory GROUP BY warehouse ORDER BY 1"
+    },
+    {
+     "id": "initech-q07",
+     "sql": "SELECT sku FROM initech_inventory WHERE NOT (price < 250.0) AND units > 50 ORDER BY sku"
+    },
+    {
+     "id": "initech-q08",
+     "sql": "SELECT MIN(price), MAX(price) FROM initech_inventory WHERE price > 100.25 AND price < 120.75"
+    },
+    {
+     "id": "initech-q09",
+     "sql": "SELECT UPPER(COALESCE(warehouse, 'none')), COUNT(*) FROM initech_inventory GROUP BY UPPER(COALESCE(warehouse, 'none')) ORDER BY 1"
+    }
+   ]
+  }
+ ]
+}

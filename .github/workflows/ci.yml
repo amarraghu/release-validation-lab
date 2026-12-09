@@ -1,0 +1,118 @@
+# CI: what happens to every pull request, every merge-queue run, and every push to main.
+#
+# Pull request (presubmit), cheapest and most decisive checks first:
+#   1. integrity  - did this change weaken the tests that judge it?   (blocks on serious flags)
+#   2. risk       - how much verification does this change deserve?   (sets the test budget)
+#   3. select     - which tests, within that budget?                  (ML + safety rules)
+#   4. run        - run only the selected tests                       (blocks on failure)
+#   5. shadow     - run quarantined tests too, without blocking       (keeps evidence flowing)
+#
+# Who guards the guard: steps 1 and 2 run from a TRUSTED copy of the harness,
+# checked out from the base branch, so a pull request cannot weaken the checker
+# that judges it. A change to the harness itself scores HIGH risk and runs
+# the full suite instead of trusting the (possibly modified) selector.
+#
+# Merge queue and push to main (post-merge): run the FULL suite and keep the
+# results. This is the safety net behind selection and the source of unbiased
+# training labels.
+
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  presubmit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # selection needs the diff against the base branch
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: Check out the trusted harness from the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: git worktree add "$RUNNER_TEMP/trusted" "origin/$BASE_REF"
+
+      - name: Test integrity (trusted copy)
+        working-directory: ${{ runner.temp }}/trusted
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python -m rvl integrity --base "origin/$BASE_REF" --head "$HEAD_SHA" --enforce --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Change risk (trusted copy)
+        id: risk
+        working-directory: ${{ runner.temp }}/trusted
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python -m rvl risk --base "origin/$BASE_REF" --head "$HEAD_SHA" --github-output "$GITHUB_OUTPUT" --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Build history, model and test-health data
+        run: make data
+
+      - name: Select tests
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          TIER: ${{ steps.risk.outputs.tier }}
+          BUDGET: ${{ steps.risk.outputs.budget }}
+        run: |
+          if [ "$TIER" = "high" ]; then
+            echo "High-risk change: running the full suite." | tee -a "$GITHUB_STEP_SUMMARY"
+            python -m pytest --collect-only -q | grep '::' > selected.txt
+          else
+            python -m rvl select --base "origin/$BASE_REF" --head HEAD --budget "$BUDGET" --out selected.txt --summary "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Run selected tests (blocking)
+        run: RVL_RESULTS=out/presubmit.json python -m pytest @selected.txt -q --junitxml=out/presubmit.xml
+
+      - name: Run quarantined tests (shadow, non-blocking)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          python - <<'EOF' > quarantined.txt
+          import json; q = json.load(open("data/quarantine.json"))
+          print("\n".join(q["quarantined"] + q["demoted"]))
+          EOF
+          if [ -s quarantined.txt ]; then RVL_RESULTS=out/shadow.json python -m pytest @quarantined.txt -q; fi
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: presubmit-${{ github.run_id }}
+          path: |
+            selected.txt
+            selected.json
+            out/
+
+  postsubmit:
+    if: github.event_name == 'push' || github.event_name == 'merge_group'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Full suite (the safety net behind selection)
+        run: RVL_RESULTS=out/results.json python -m pytest -q --junitxml=out/postsubmit.xml
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: postsubmit-${{ github.run_id }}
+          path: out/

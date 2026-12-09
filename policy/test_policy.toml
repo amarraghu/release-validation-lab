@@ -1,0 +1,28 @@
+# Test health policy: when a test stops earning its place in the blocking path.
+# Quarantined and demoted tests still run (in a non-blocking shadow job and in
+# CD), so they keep producing evidence; they just stop blocking merges.
+
+version = "2026.12-1"
+
+[quarantine]
+# A test is quarantined when we are 95% confident (Wilson lower bound) that its
+# recent flaky-failure rate exceeds its team's flake_rate_slo
+# (tests/<team>/collateral.toml). A point estimate would quarantine a test for a
+# single flake in a short window.
+window_runs = 400
+min_runs = 100
+
+[demote]
+# Expensive tests that never catch a bug on their own, and rarely catch one at
+# all, move from presubmit to post-merge and CD. They still run; they just stop
+# costing every pull request their runtime.
+min_runtime_seconds = 12
+max_unique_catches = 0
+max_catch_rate = 0.005        # bugs caught per run
+min_runs = 1000
+
+[delete_candidates]
+# Tests that caught (almost) nothing over a long window AND kill no seeded
+# fault in mutation analysis are candidates for deletion (a human decides).
+min_runs = 1500
+max_bugs_caught = 1

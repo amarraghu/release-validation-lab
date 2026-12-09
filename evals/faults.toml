@@ -1,0 +1,231 @@
+# Seeded faults: real-looking bugs we can inject into minisnow on purpose.
+# They power two things:
+#   1. mutation analysis: which tests actually catch bugs (test efficacy)
+#   2. pipeline evals: which stage (CI selection, full CI, CD replay) catches each bug
+# `find` must appear exactly once in `file`; it is replaced by `replace`.
+
+[[fault]]
+id = "F01"
+title = "Zone map prunes a partition whose min equals the bound (<=)"
+file = "minisnow/storage/zonemap.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev1"
+find = '''        if op == "<=":
+            return zone.min <= literal
+'''
+replace = '''        if op == "<=":
+            return zone.min < literal
+'''
+
+[[fault]]
+id = "F02"
+title = "IS NULL pruning needs two NULLs before it keeps a partition"
+file = "minisnow/storage/zonemap.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev1"
+find = '''        return zone.null_count > 0
+'''
+replace = '''        return zone.null_count > 1
+'''
+
+[[fault]]
+id = "F03"
+title = "OR predicate pushed down as its left side only"
+file = "minisnow/optimizer/planner.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev1"
+find = '''        pred = _simple_predicate(conjunct)
+'''
+replace = '''        if isinstance(conjunct, ast.BinaryOp) and conjunct.op == "OR":
+            conjunct = conjunct.left
+        pred = _simple_predicate(conjunct)
+'''
+
+[[fault]]
+id = "F04"
+title = "LIMIT applied before ORDER BY (early limit ignores sorting)"
+file = "minisnow/optimizer/planner.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev2"
+find = '''        and not select.order_by
+'''
+replace = ''''''
+
+[[fault]]
+id = "F05"
+title = "Predicates with FLOAT literals stop pruning partitions"
+file = "minisnow/storage/table.py"
+kind = "performance"   # correctness | performance | crash
+severity = "sev3"
+find = '''        for column, op, literal in predicates:
+            zone = part.zones.get(column)
+'''
+replace = '''        for column, op, literal in predicates:
+            if isinstance(literal, float):
+                continue
+            zone = part.zones.get(column)
+'''
+
+[[fault]]
+id = "F06"
+title = "COUNT(column) counts NULLs"
+file = "minisnow/execution/aggregates.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev2"
+find = '''        if value is None:
+            return
+        self.count += 1
+'''
+replace = '''        self.count += 1
+        if value is None:
+            return
+'''
+
+[[fault]]
+id = "F07"
+title = "SUM over no rows returns 0 instead of NULL"
+file = "minisnow/execution/aggregates.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev3"
+find = '''            return self.total  # NULL when there were no non-NULL inputs
+'''
+replace = '''            return self.total or 0  # NULL when there were no non-NULL inputs
+'''
+
+[[fault]]
+id = "F08"
+title = "NOT NULL evaluates to TRUE (breaks three-valued logic)"
+file = "minisnow/execution/expressions.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev1"
+find = '''            return None if value is None else (not value)
+'''
+replace = '''            return not value
+'''
+
+[[fault]]
+id = "F09"
+title = "GROUP BY silently drops the NULL group"
+file = "minisnow/execution/executor.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev2"
+find = '''        key = tuple(evaluate(g, row) for g in group_keys)
+'''
+replace = '''        key = tuple(evaluate(g, row) for g in group_keys)
+        if any(k is None for k in key):
+            continue
+'''
+
+[[fault]]
+id = "F10"
+title = "AVG of an INT column is truncated to an integer"
+file = "minisnow/execution/aggregates.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev2"
+find = '''            return None if self.count == 0 else self.total / self.count
+'''
+replace = '''            if self.count and isinstance(self.total, int):
+                return self.total // self.count
+            return None if self.count == 0 else self.total / self.count
+'''
+
+[[fault]]
+id = "F11"
+title = "OR binds tighter than AND, so 'a OR b AND c' fails to parse"
+file = "minisnow/sql/parser.py"
+kind = "crash"   # correctness | performance | crash
+severity = "sev2"
+find = '''            left = ast.BinaryOp("OR", left, self.and_expr())
+'''
+replace = '''            left = ast.BinaryOp("OR", left, self.not_expr())
+'''
+
+[[fault]]
+id = "F12"
+title = "Escaped quote '' ends a string literal"
+file = "minisnow/sql/lexer.py"
+kind = "crash"   # correctness | performance | crash
+severity = "sev3"
+find = '''                    if i + 1 < n and sql[i + 1] == "'":  # escaped quote: ''
+'''
+replace = '''                    if False:  # escaped quote: ''
+'''
+
+[[fault]]
+id = "F13"
+title = "Lower-case keywords are no longer recognised"
+file = "minisnow/sql/lexer.py"
+kind = "crash"   # correctness | performance | crash
+severity = "sev1"
+find = '''            if word.upper() in KEYWORDS:
+'''
+replace = '''            if word in KEYWORDS:
+'''
+
+[[fault]]
+id = "F14"
+title = "COALESCE returns the last non-NULL argument"
+file = "minisnow/functions/builtins.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev2"
+find = '''    for value in values:
+'''
+replace = '''    for value in reversed(values):
+'''
+
+[[fault]]
+id = "F15"
+title = "ROUND switches to banker's rounding"
+file = "minisnow/functions/builtins.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev3"
+find = '''from decimal import ROUND_HALF_UP, Decimal
+'''
+replace = '''from decimal import ROUND_HALF_EVEN as ROUND_HALF_UP, Decimal
+'''
+
+[[fault]]
+id = "F16"
+title = "LENGTH(NULL) returns 0"
+file = "minisnow/functions/builtins.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev3"
+find = '''    return None if value is None else len(str(value))
+'''
+replace = '''    return 0 if value is None else len(str(value))
+'''
+
+[[fault]]
+id = "F17"
+title = "SQL errors return HTTP 500 instead of 400"
+file = "minisnow/api/server.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev3"
+find = '''            except SqlError as exc:
+                self._send(400,'''
+replace = '''            except SqlError as exc:
+                self._send(500,'''
+
+[[fault]]
+id = "F18"
+title = "Fractional floats are truncated into INT columns"
+file = "minisnow/storage/types.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev1"
+find = '''        if isinstance(value, float) and value.is_integer():
+'''
+replace = '''        if isinstance(value, float):
+'''
+
+[[fault]]
+id = "F19"
+title = "Integer division truncates (7 / 2 = 3)"
+file = "minisnow/execution/expressions.py"
+kind = "correctness"   # correctness | performance | crash
+severity = "sev2"
+find = '''            return left / right
+'''
+replace = '''            if isinstance(left, int) and isinstance(right, int):
+                return left // right
+            return left / right
+'''

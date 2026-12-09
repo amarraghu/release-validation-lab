@@ -1,0 +1,15 @@
+# Test collateral manifest: the contract between the sql-frontend team and the frameworks team.
+# The frameworks team runs, selects and scores these tests; this team keeps them healthy.
+
+team = "sql-frontend"
+owner = "Ana Ruiz"            # the human accountable for this suite
+channel = "#sql-frontend"
+component_paths = ["minisnow/sql/"]   # code this team owns
+criticality = "medium"          # blast radius if this code is wrong: low | medium | high
+
+[budgets]
+presubmit_seconds = 15       # max wall-clock this suite may add to a pull request
+flake_rate_slo = 0.01          # above this, tests are auto-quarantined
+
+[selection]
+always_run = []   # tests that run on every change, whatever the model says

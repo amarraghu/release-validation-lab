@@ -1,0 +1,865 @@
+{
+ "tests/api/test_engine_integration.py::test_duplicate_table_is_rejected": [
+  "minisnow/engine.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py"
+ ],
+ "tests/api/test_engine_integration.py::test_insert_with_column_list_fills_nulls": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/api/test_engine_integration.py::test_parse_errors_surface_as_parse_error": [
+  "minisnow/engine.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py"
+ ],
+ "tests/api/test_engine_integration.py::test_pruned_and_unpruned_engines_agree": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/api/test_engine_integration.py::test_results_as_dicts": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/api/test_engine_integration.py::test_script_creates_inserts_and_selects": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/api/test_engine_integration.py::test_unknown_table_is_rejected": [
+  "minisnow/engine.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py"
+ ],
+ "tests/api/test_server_e2e.py::test_bad_sql_is_a_400": [
+  "minisnow/api/server.py",
+  "minisnow/engine.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/api/test_server_e2e.py::test_health": [
+  "minisnow/api/__init__.py",
+  "minisnow/api/server.py",
+  "minisnow/engine.py",
+  "minisnow/storage/catalog.py"
+ ],
+ "tests/api/test_server_e2e.py::test_malformed_body_is_a_400": [
+  "minisnow/api/server.py"
+ ],
+ "tests/api/test_server_e2e.py::test_query_round_trip": [
+  "minisnow/api/server.py",
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/api/test_server_e2e.py::test_stats_are_reported": [
+  "minisnow/api/server.py",
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/api/test_server_e2e.py::test_unknown_path_is_a_404": [
+  "minisnow/api/server.py"
+ ],
+ "tests/api/test_server_e2e.py::test_unknown_table_is_a_400": [
+  "minisnow/api/server.py",
+  "minisnow/engine.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py"
+ ],
+ "tests/api/test_stress.py::test_randomized_queries_match_a_python_oracle": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/api/test_stress.py::test_timing_sensitive_demo": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_aggregates_over_empty_input": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_bare_column_must_be_grouped": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_count_column_skips_nulls": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_count_star_counts_all_rows": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_expression_over_aggregates": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_group_by_counts": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_group_by_keeps_null_group": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_min_max": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_sum_and_avg_skip_nulls": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_aggregates.py::test_sum_of_text_is_an_error": [
+  "minisnow/engine.py",
+  "minisnow/execution/aggregates.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_and_short_circuits_on_false": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_arithmetic_in_projection": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_arithmetic_with_null_is_null": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_boolean_column_filter": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_comparison_filters": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_division_by_zero_is_an_error": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_is_null_and_is_not_null": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_not_inverts_known_values": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_null_comparison_is_unknown_not_false": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_expressions.py::test_or_with_null_side": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_ordering.py::test_limit_zero": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_ordering.py::test_multi_key_sort": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_ordering.py::test_nulls_last_ascending_first_descending": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_ordering.py::test_order_by_ascending": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_ordering.py::test_order_by_descending": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_ordering.py::test_order_by_position_and_alias": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/execution/test_ordering.py::test_order_by_unselected_column_is_rejected": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/functions/test_builtins.py::test_abs": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_coalesce_returns_first_non_null": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_concat_null_propagates": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_functions_in_sql": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/functions/builtins.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/functions/test_builtins.py::test_length": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_null_in_null_out[ABS]": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_null_in_null_out[LENGTH]": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_null_in_null_out[LOWER]": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_null_in_null_out[ROUND]": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_null_in_null_out[UPPER]": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_round_half_away_from_zero": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_round_keeps_int_type": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_unknown_function": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_upper_lower": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_upper_runs": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/functions/test_builtins.py::test_wrong_arity": [
+  "minisnow/functions/builtins.py"
+ ],
+ "tests/optimizer/test_plans.py::test_early_limit_without_order_by": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_explain_mentions_pruning": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_limit_after_sort_returns_true_top_n": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_no_early_limit_with_aggregate": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/ast.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_no_early_limit_with_order_by": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_plan_builds": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_pruning_skips_partitions": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_star_with_group_by_is_rejected": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_string_pruning_skips_partitions": [
+  "minisnow/engine.py",
+  "minisnow/execution/executor.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_plans.py::test_unknown_column_is_rejected": [
+  "minisnow/engine.py",
+  "minisnow/execution/expressions.py",
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py",
+  "minisnow/storage/catalog.py",
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_all_and_conjuncts_are_pushed": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_column_to_column_is_not_pushed": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_literal_on_left_is_flipped": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_no_where_means_no_pushdown": [
+  "minisnow/optimizer/planner.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_not_is_not_pushed": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_or_inside_and_keeps_only_safe_conjuncts": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_or_is_not_pushed": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_simple_comparison_is_pushed": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/optimizer/test_pushdown.py::test_string_predicates_are_pushed": [
+  "minisnow/optimizer/planner.py",
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_identifiers_are_lowercased": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_integer_and_float_literals": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_keywords_are_case_insensitive": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_line_comments_are_skipped": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_string_with_escaped_quote": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_tokenize_returns_tokens": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_two_character_operators": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_unexpected_character_is_an_error": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_lexer.py::test_unterminated_string_is_an_error": [
+  "minisnow/sql/lexer.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_aliases_with_and_without_as": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_and_binds_tighter_than_or": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_count_star": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_create_table_types": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_group_order_limit": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_insert_multiple_rows": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_is_not_null": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_missing_from_is_an_error": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_multiplication_binds_tighter_than_addition": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_negative_number_literal": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_not_applies_to_comparison": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_parse_returns_something": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_script_splits_statements": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_select_star": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/sql_frontend/test_parser.py::test_star_only_allowed_in_count": [
+  "minisnow/sql/lexer.py",
+  "minisnow/sql/parser.py"
+ ],
+ "tests/storage/test_partitions.py::test_boundary_values_are_never_pruned": [
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_equality_inside_range_may_match": [
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_equality_outside_range_is_pruned": [
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_incomparable_types_never_prune": [
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_is_null_pruning_uses_null_count": [
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_pruning_never_drops_matching_rows": [
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_rows_split_into_partitions": [
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_scan_counts_pruned_partitions": [
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_strict_bounds_prune": [
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_table_has_partitions": [
+  "minisnow/storage/table.py",
+  "minisnow/storage/types.py",
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_partitions.py::test_zone_map_tracks_min_max_and_nulls": [
+  "minisnow/storage/zonemap.py"
+ ],
+ "tests/storage/test_types.py::test_bool_is_not_a_number": [
+  "minisnow/storage/types.py"
+ ],
+ "tests/storage/test_types.py::test_fractional_float_into_int_is_rejected": [
+  "minisnow/storage/types.py"
+ ],
+ "tests/storage/test_types.py::test_int_to_float_widens": [
+  "minisnow/storage/types.py"
+ ],
+ "tests/storage/test_types.py::test_null_fits_every_type": [
+  "minisnow/storage/types.py"
+ ],
+ "tests/storage/test_types.py::test_text_requires_string": [
+  "minisnow/storage/types.py"
+ ],
+ "tests/storage/test_types.py::test_type_aliases": [
+  "minisnow/storage/types.py"
+ ],
+ "tests/storage/test_types.py::test_whole_float_into_int_is_allowed": [
+  "minisnow/storage/types.py"
+ ]
+}

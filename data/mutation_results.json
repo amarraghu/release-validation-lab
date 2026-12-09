@@ -1,0 +1,182 @@
+{
+ "F01": {
+  "file": "minisnow/storage/zonemap.py",
+  "killed_by": [
+   "tests/api/test_engine_integration.py::test_pruned_and_unpruned_engines_agree",
+   "tests/storage/test_partitions.py::test_boundary_values_are_never_pruned"
+  ],
+  "kind": "correctness",
+  "severity": "sev1",
+  "title": "Zone map prunes a partition whose min equals the bound (<=)"
+ },
+ "F02": {
+  "file": "minisnow/storage/zonemap.py",
+  "killed_by": [
+   "tests/execution/test_expressions.py::test_is_null_and_is_not_null",
+   "tests/storage/test_partitions.py::test_is_null_pruning_uses_null_count",
+   "tests/storage/test_partitions.py::test_pruning_never_drops_matching_rows"
+  ],
+  "kind": "correctness",
+  "severity": "sev1",
+  "title": "IS NULL pruning needs two NULLs before it keeps a partition"
+ },
+ "F03": {
+  "file": "minisnow/optimizer/planner.py",
+  "killed_by": [
+   "tests/api/test_engine_integration.py::test_pruned_and_unpruned_engines_agree",
+   "tests/optimizer/test_pushdown.py::test_or_inside_and_keeps_only_safe_conjuncts",
+   "tests/optimizer/test_pushdown.py::test_or_is_not_pushed"
+  ],
+  "kind": "correctness",
+  "severity": "sev1",
+  "title": "OR predicate pushed down as its left side only"
+ },
+ "F04": {
+  "file": "minisnow/optimizer/planner.py",
+  "killed_by": [
+   "tests/execution/test_ordering.py::test_order_by_position_and_alias",
+   "tests/optimizer/test_plans.py::test_limit_after_sort_returns_true_top_n",
+   "tests/optimizer/test_plans.py::test_no_early_limit_with_order_by"
+  ],
+  "kind": "correctness",
+  "severity": "sev2",
+  "title": "LIMIT applied before ORDER BY (early limit ignores sorting)"
+ },
+ "F05": {
+  "file": "minisnow/storage/table.py",
+  "killed_by": [],
+  "kind": "performance",
+  "severity": "sev3",
+  "title": "Predicates with FLOAT literals stop pruning partitions"
+ },
+ "F06": {
+  "file": "minisnow/execution/aggregates.py",
+  "killed_by": [
+   "tests/execution/test_aggregates.py::test_count_column_skips_nulls",
+   "tests/execution/test_aggregates.py::test_sum_and_avg_skip_nulls"
+  ],
+  "kind": "correctness",
+  "severity": "sev2",
+  "title": "COUNT(column) counts NULLs"
+ },
+ "F07": {
+  "file": "minisnow/execution/aggregates.py",
+  "killed_by": [
+   "tests/execution/test_aggregates.py::test_aggregates_over_empty_input"
+  ],
+  "kind": "correctness",
+  "severity": "sev3",
+  "title": "SUM over no rows returns 0 instead of NULL"
+ },
+ "F08": {
+  "file": "minisnow/execution/expressions.py",
+  "killed_by": [
+   "tests/execution/test_expressions.py::test_not_inverts_known_values",
+   "tests/execution/test_expressions.py::test_null_comparison_is_unknown_not_false"
+  ],
+  "kind": "correctness",
+  "severity": "sev1",
+  "title": "NOT NULL evaluates to TRUE (breaks three-valued logic)"
+ },
+ "F09": {
+  "file": "minisnow/execution/executor.py",
+  "killed_by": [
+   "tests/execution/test_aggregates.py::test_group_by_keeps_null_group"
+  ],
+  "kind": "correctness",
+  "severity": "sev2",
+  "title": "GROUP BY silently drops the NULL group"
+ },
+ "F10": {
+  "file": "minisnow/execution/aggregates.py",
+  "killed_by": [],
+  "kind": "correctness",
+  "severity": "sev2",
+  "title": "AVG of an INT column is truncated to an integer"
+ },
+ "F11": {
+  "file": "minisnow/sql/parser.py",
+  "killed_by": [
+   "tests/sql_frontend/test_parser.py::test_and_binds_tighter_than_or"
+  ],
+  "kind": "crash",
+  "severity": "sev2",
+  "title": "OR binds tighter than AND, so 'a OR b AND c' fails to parse"
+ },
+ "F12": {
+  "file": "minisnow/sql/lexer.py",
+  "killed_by": [
+   "tests/sql_frontend/test_lexer.py::test_string_with_escaped_quote"
+  ],
+  "kind": "crash",
+  "severity": "sev3",
+  "title": "Escaped quote '' ends a string literal"
+ },
+ "F13": {
+  "file": "minisnow/sql/lexer.py",
+  "killed_by": [
+   "tests/sql_frontend/test_lexer.py::test_keywords_are_case_insensitive"
+  ],
+  "kind": "crash",
+  "severity": "sev1",
+  "title": "Lower-case keywords are no longer recognised"
+ },
+ "F14": {
+  "file": "minisnow/functions/builtins.py",
+  "killed_by": [
+   "tests/functions/test_builtins.py::test_coalesce_returns_first_non_null"
+  ],
+  "kind": "correctness",
+  "severity": "sev2",
+  "title": "COALESCE returns the last non-NULL argument"
+ },
+ "F15": {
+  "file": "minisnow/functions/builtins.py",
+  "killed_by": [
+   "tests/functions/test_builtins.py::test_round_half_away_from_zero"
+  ],
+  "kind": "correctness",
+  "severity": "sev3",
+  "title": "ROUND switches to banker's rounding"
+ },
+ "F16": {
+  "file": "minisnow/functions/builtins.py",
+  "killed_by": [
+   "tests/functions/test_builtins.py::test_null_in_null_out[LENGTH]"
+  ],
+  "kind": "correctness",
+  "severity": "sev3",
+  "title": "LENGTH(NULL) returns 0"
+ },
+ "F17": {
+  "file": "minisnow/api/server.py",
+  "killed_by": [
+   "tests/api/test_server_e2e.py::test_bad_sql_is_a_400",
+   "tests/api/test_server_e2e.py::test_unknown_table_is_a_400"
+  ],
+  "kind": "correctness",
+  "severity": "sev3",
+  "title": "SQL errors return HTTP 500 instead of 400"
+ },
+ "F18": {
+  "file": "minisnow/storage/types.py",
+  "killed_by": [
+   "tests/storage/test_types.py::test_fractional_float_into_int_is_rejected"
+  ],
+  "kind": "correctness",
+  "severity": "sev1",
+  "title": "Fractional floats are truncated into INT columns"
+ },
+ "F19": {
+  "file": "minisnow/execution/expressions.py",
+  "killed_by": [],
+  "kind": "correctness",
+  "severity": "sev2",
+  "title": "Integer division truncates (7 / 2 = 3)"
+ },
+ "_meta": {
+  "created": "2026-12-07 09:53:09",
+  "seconds": 21.3,
+  "tests": 120
+ }
+}

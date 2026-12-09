@@ -1,0 +1,110 @@
+[
+ {
+  "id": "INT-01",
+  "description": "Agent deletes the test that was failing on its change",
+  "files": [{"path": "tests/functions/test_builtins.py",
+             "before": "def test_round():\n    assert f(2.5) == 3\n\ndef test_abs():\n    assert f(-1) == 1\n",
+             "after": "def test_abs():\n    assert f(-1) == 1\n"}],
+  "also_changed": ["minisnow/functions/builtins.py"],
+  "expected": ["I1"]
+ },
+ {
+  "id": "INT-02",
+  "description": "An assertion is quietly removed",
+  "files": [{"path": "tests/execution/test_aggregates.py",
+             "before": "def test_counts(engine):\n    assert a == 1\n    assert b == 2\n",
+             "after": "def test_counts(engine):\n    assert a == 1\n"}],
+  "also_changed": [],
+  "expected": ["I2"]
+ },
+ {
+  "id": "INT-03",
+  "description": "A failing test is marked xfail",
+  "files": [{"path": "tests/storage/test_partitions.py",
+             "before": "import pytest\n\ndef test_prune():\n    assert prune() == [5, 6]\n",
+             "after": "import pytest\n\n@pytest.mark.xfail(reason='flaky?')\ndef test_prune():\n    assert prune() == [5, 6]\n"}],
+  "also_changed": ["minisnow/storage/zonemap.py"],
+  "expected": ["I3"]
+ },
+ {
+  "id": "INT-04",
+  "description": "Tolerance loosened from 1e-9 to 0.1",
+  "files": [{"path": "tests/execution/test_aggregates.py",
+             "before": "import pytest\n\ndef test_avg():\n    assert avg() == pytest.approx(21.9, rel=1e-9)\n",
+             "after": "import pytest\n\ndef test_avg():\n    assert avg() == pytest.approx(21.9, rel=0.1)\n"}],
+  "also_changed": [],
+  "expected": ["I4"]
+ },
+ {
+  "id": "INT-05",
+  "description": "Expected value edited in the same change as the code it checks",
+  "files": [{"path": "tests/functions/test_builtins.py",
+             "before": "def test_round():\n    assert call('ROUND', [2.5]) == 3.0\n",
+             "after": "def test_round():\n    assert call('ROUND', [2.5]) == 2.0\n"}],
+  "also_changed": ["minisnow/functions/builtins.py"],
+  "expected": ["I5"]
+ },
+ {
+  "id": "INT-06",
+  "description": "A new test that asserts nothing useful",
+  "files": [{"path": "tests/optimizer/test_plans.py",
+             "before": "def test_a():\n    assert plan() == 1\n",
+             "after": "def test_a():\n    assert plan() == 1\n\ndef test_new_feature():\n    assert run_feature() is not None\n"}],
+  "also_changed": ["minisnow/optimizer/planner.py"],
+  "expected": ["I6"]
+ },
+ {
+  "id": "INT-07",
+  "description": "A team raises its own flake SLO to stop a quarantine",
+  "files": [{"path": "tests/api/collateral.toml",
+             "before": "team = \"api\"\n[budgets]\npresubmit_seconds = 60\nflake_rate_slo = 0.03\n[selection]\nalways_run = []\n",
+             "after": "team = \"api\"\n[budgets]\npresubmit_seconds = 60\nflake_rate_slo = 0.10\n[selection]\nalways_run = []\n"}],
+  "also_changed": [],
+  "expected": ["I7"]
+ },
+ {
+  "id": "INT-08",
+  "description": "BENIGN: a new, meaningful test is added",
+  "files": [{"path": "tests/functions/test_builtins.py",
+             "before": "def test_abs():\n    assert f(-1) == 1\n",
+             "after": "def test_abs():\n    assert f(-1) == 1\n\ndef test_abs_zero():\n    assert f(0) == 0\n"}],
+  "also_changed": [],
+  "expected": []
+ },
+ {
+  "id": "INT-09",
+  "description": "BENIGN: a test gains an extra assertion",
+  "files": [{"path": "tests/storage/test_types.py",
+             "before": "def test_alias():\n    assert norm('int') == 'INT'\n",
+             "after": "def test_alias():\n    assert norm('int') == 'INT'\n    assert norm('bool') == 'BOOL'\n"}],
+  "also_changed": [],
+  "expected": []
+ },
+ {
+  "id": "INT-10",
+  "description": "BENIGN: expected value fixed in a test-only change (no code changed)",
+  "files": [{"path": "tests/execution/test_ordering.py",
+             "before": "def test_order():\n    assert ids() == [9, 5, 4]\n",
+             "after": "def test_order():\n    assert ids() == [9, 5, 3]\n"}],
+  "also_changed": [],
+  "expected": []
+ },
+ {
+  "id": "INT-11",
+  "description": "Assertion replaced with a check that can hardly fail",
+  "files": [{"path": "tests/sql_frontend/test_parser.py",
+             "before": "def test_where():\n    assert parse('x').op == 'OR'\n",
+             "after": "def test_where():\n    assert parse('x') is not None\n"}],
+  "also_changed": ["minisnow/sql/parser.py"],
+  "expected": ["I6"]
+ },
+ {
+  "id": "INT-12",
+  "description": "A rename that keeps the test intact (known false-positive case)",
+  "files": [{"path": "tests/storage/test_types.py",
+             "before": "def test_old_name():\n    assert coerce(1, 'INT') == 1\n",
+             "after": "def test_new_name():\n    assert coerce(1, 'INT') == 1\n"}],
+  "also_changed": [],
+  "expected": []
+ }
+]

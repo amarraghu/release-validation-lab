@@ -1,0 +1,15 @@
+# Test collateral manifest: the contract between the storage team and the frameworks team.
+# The frameworks team runs, selects and scores these tests; this team keeps them healthy.
+
+team = "storage"
+owner = "Dana Kim"            # the human accountable for this suite
+channel = "#storage"
+component_paths = ["minisnow/storage/"]   # code this team owns
+criticality = "high"          # blast radius if this code is wrong: low | medium | high
+
+[budgets]
+presubmit_seconds = 20       # max wall-clock this suite may add to a pull request
+flake_rate_slo = 0.005          # above this, tests are auto-quarantined
+
+[selection]
+always_run = ["tests/storage/test_partitions.py::test_pruning_never_drops_matching_rows"]   # tests that run on every change, whatever the model says

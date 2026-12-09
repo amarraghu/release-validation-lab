@@ -1,0 +1,92 @@
+# CD: qualify a release candidate, bless it (or not), and publish the dashboard.
+#
+# Runs when you push a tag like v1.4.0, or by hand from the Actions tab
+# ("Run workflow"), where you can also inject a seeded fault to rehearse a
+# bad release. The certificate is uploaded as an artifact either way.
+#
+# One-time setup (see README): Settings > Pages > Source: GitHub Actions, and
+# Settings > Environments > github-pages > allow tags matching v* to deploy.
+
+name: CD
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      baseline_ref:
+        description: "Baseline to compare against (default: previous tag, else HEAD~1)"
+        required: false
+      fault:
+        description: "Inject a seeded fault into the candidate, e.g. F10 (leave empty for a real release)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cd
+  cancel-in-progress: false
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Build history, model and test-health data
+        run: make data
+
+      - name: Run the CD pipeline (build, full CI, deploy, e2e, replay, simulated canary)
+        env:
+          BASELINE_REF: ${{ inputs.baseline_ref }}
+          FAULT: ${{ inputs.fault }}
+        run: |
+          ARGS=()
+          if [ -n "$BASELINE_REF" ]; then ARGS+=(--baseline-ref "$BASELINE_REF"); fi
+          if [ -n "$FAULT" ]; then ARGS+=(--fault "$FAULT"); fi
+          python -m rvl cd "${ARGS[@]}"
+
+      - name: Bless
+        run: python -m rvl bless out/cd/certificate.json --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Evals of the verification system
+        if: ${{ !cancelled() }}
+        run: |
+          python -m rvl eval pipeline
+          python -m rvl eval integrity
+
+      - name: Build dashboard
+        if: ${{ !cancelled() }}
+        run: python -m rvl dashboard --out site
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: release-certificate-${{ github.run_id }}
+          path: out/cd/certificate.json
+
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !cancelled() }}
+        with:
+          path: site
+
+  publish-dashboard:
+    needs: qualify
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
